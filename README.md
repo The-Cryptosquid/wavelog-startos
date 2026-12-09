@@ -31,6 +31,7 @@ installer.
 - [Health Checks](#health-checks)
 - [Backups and Restore](#backups-and-restore)
 - [Limitations and Differences](#limitations-and-differences)
+- [Package Signing](#package-signing)
 - [Quick Reference for AI Consumers](#quick-reference-for-ai-consumers)
 
 ---
@@ -41,12 +42,12 @@ Two upstream images run unmodified. One package script,
 `assets/startos-wavelog.php`, is mounted read-only into the Wavelog image at
 `/usr/local/share/startos/startos-wavelog.php`.
 
-| Item          | Wavelog                                                         | MariaDB                             |
-| ------------- | --------------------------------------------------------------- | ----------------------------------- |
-| Image         | `ghcr.io/wavelog/wavelog` (upstream)                            | `mariadb` (official)                |
-| Architectures | x86_64, aarch64                                                 | x86_64, aarch64                     |
-| Entrypoint    | Upstream's `entrypoint.sh`, which starts cron, then Apache      | Upstream's, with `--bind-address=127.0.0.1` |
-| Subcontainers | `wavelog-sub` (daemon and oneshots), `wavelog-prepare-sub`      | `wavelog-mariadb-sub`               |
+| Item          | Wavelog                                                    | MariaDB                                     |
+| ------------- | ---------------------------------------------------------- | ------------------------------------------- |
+| Image         | `ghcr.io/wavelog/wavelog` (upstream)                       | `mariadb` (official)                        |
+| Architectures | x86_64, aarch64                                            | x86_64, aarch64                             |
+| Entrypoint    | Upstream's `entrypoint.sh`, which starts cron, then Apache | Upstream's, with `--bind-address=127.0.0.1` |
+| Subcontainers | `wavelog-sub` (daemon and oneshots), `wavelog-prepare-sub` | `wavelog-mariadb-sub`                       |
 
 Startup order, each step waiting for the ones before it:
 
@@ -77,15 +78,15 @@ Startup order, each step waiting for the ones before it:
 Two volumes. Wavelog's data directories are subpaths of `main`, mounted over the
 image's directories under `/var/www/html`.
 
-| Volume     | Subpath     | Mount                                         | Contents                                                     |
-| ---------- | ----------- | --------------------------------------------- | ------------------------------------------------------------ |
-| `main`     | `config`    | `/var/www/html/application/config/docker`     | `config.php`, `database.php`, `.startos-dxcc-loaded` marker  |
-| `main`     | `uploads`   | `/var/www/html/uploads`                       | ADIF and other files uploaded through Wavelog                |
-| `main`     | `userdata`  | `/var/www/html/userdata`                      | Per-user files, such as QSL card images                      |
-| `main`     | `backup`    | `/var/www/html/backup`                        | Exports Wavelog's own backup page writes                     |
-| `main`     | `eqsl`      | `/var/www/html/images/eqsl_card_images`       | Downloaded eQSL card images                                  |
-| `main`     | —           | not mounted                                   | `store.json` (package settings)                              |
-| `database` | —           | `/var/lib/mysql`                              | MariaDB data directory                                       |
+| Volume     | Subpath    | Mount                                     | Contents                                                    |
+| ---------- | ---------- | ----------------------------------------- | ----------------------------------------------------------- |
+| `main`     | `config`   | `/var/www/html/application/config/docker` | `config.php`, `database.php`, `.startos-dxcc-loaded` marker |
+| `main`     | `uploads`  | `/var/www/html/uploads`                   | ADIF and other files uploaded through Wavelog               |
+| `main`     | `userdata` | `/var/www/html/userdata`                  | Per-user files, such as QSL card images                     |
+| `main`     | `backup`   | `/var/www/html/backup`                    | Exports Wavelog's own backup page writes                    |
+| `main`     | `eqsl`     | `/var/www/html/images/eqsl_card_images`   | Downloaded eQSL card images                                 |
+| `main`     | —          | not mounted                               | `store.json` (package settings)                             |
+| `database` | —          | `/var/lib/mysql`                          | MariaDB data directory                                      |
 
 The image's `application/cache`, `application/logs`, `assets` and `updates`
 directories are not persisted; Wavelog regenerates them.
@@ -124,9 +125,9 @@ None.
 
 One interface. MariaDB listens on `127.0.0.1:3306` only.
 
-| Interface id | Type | Port | Protocol | Purpose                                                        |
-| ------------ | ---- | ---- | -------- | -------------------------------------------------------------- |
-| `ui`         | `ui` | 80   | HTTP     | Wavelog's web pages and its API (`/index.php/api/...`)         |
+| Interface id | Type | Port | Protocol | Purpose                                                |
+| ------------ | ---- | ---- | -------- | ------------------------------------------------------ |
+| `ui`         | `ui` | 80   | HTTP     | Wavelog's web pages and its API (`/index.php/api/...`) |
 
 Wavelog trusts `X-Forwarded-For` and `X-Forwarded-Proto` only from the StartOS
 gateway (`proxy_ips`), so it logs real client addresses and recognises HTTPS,
@@ -222,6 +223,10 @@ the dump; the `database-grants` oneshot then restores TCP access for the
    set up in Wavelog's own admin settings, not from StartOS.
 6. **The same address for every link.** Wavelog cannot build links from the
    address a page was opened at; it always uses the primary URL.
+
+## Package Signing
+
+Builds of this package that I publish on the Cryptosquid Registry are signed with my StartOS package signing key (Ed25519). The key, with a signature of it by my Cryptosquid GPG key and instructions to verify it, is at [The-Cryptosquid/The-Cryptosquid](https://github.com/The-Cryptosquid/The-Cryptosquid#startos-package-signing-key).
 
 ## Quick Reference for AI Consumers
 

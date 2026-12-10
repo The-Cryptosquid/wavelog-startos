@@ -1,13 +1,33 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '3.2.6:0',
+  version: '3.2.6:1',
   releaseNotes: {
-    en_US: 'First release of Wavelog for StartOS, packaging Wavelog 3.2.6.',
-    es_ES: 'Primera versión de Wavelog para StartOS, con Wavelog 3.2.6.',
-    de_DE: 'Erste Version von Wavelog für StartOS, mit Wavelog 3.2.6.',
-    pl_PL: 'Pierwsze wydanie Wavelog dla StartOS, zawierające Wavelog 3.2.6.',
-    fr_FR: 'Première version de Wavelog pour StartOS, avec Wavelog 3.2.6.',
+    en_US: `Packaging update; Wavelog itself stays at 3.2.6.
+
+- Requires StartOS 0.4.3 or later
+- After a backup is restored, the service no longer waits forever for its database
+- Stopping the service no longer waits for a health check in progress`,
+    es_ES: `Actualización del paquete; Wavelog sigue en la versión 3.2.6.
+
+- Requiere StartOS 0.4.3 o posterior
+- Tras restaurar una copia de seguridad, el servicio ya no espera indefinidamente a su base de datos
+- Detener el servicio ya no espera a que termine una comprobación de estado en curso`,
+    de_DE: `Paketaktualisierung; Wavelog selbst bleibt bei 3.2.6.
+
+- Erfordert StartOS 0.4.3 oder neuer
+- Nach dem Wiederherstellen einer Sicherung wartet der Dienst nicht mehr endlos auf seine Datenbank
+- Das Stoppen des Dienstes wartet nicht mehr auf eine laufende Zustandsprüfung`,
+    pl_PL: `Aktualizacja pakietu; sam Wavelog pozostaje w wersji 3.2.6.
+
+- Wymaga StartOS 0.4.3 lub nowszego
+- Po przywróceniu kopii zapasowej usługa nie czeka już bez końca na swoją bazę danych
+- Zatrzymanie usługi nie czeka już na trwające sprawdzanie stanu`,
+    fr_FR: `Mise à jour du paquet ; Wavelog reste en version 3.2.6.
+
+- Nécessite StartOS 0.4.3 ou version ultérieure
+- Après la restauration d'une sauvegarde, le service n'attend plus indéfiniment sa base de données
+- L'arrêt du service n'attend plus la fin d'une vérification d'état en cours`,
   },
   migrations: {
     up: async ({ effects }) => {},

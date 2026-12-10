@@ -53,7 +53,7 @@ export const wavelogMounts = () => {
   })
   for (const [subpath, path] of Object.entries(dataDirs)) {
     mounts = mounts.mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath,
       mountpoint: `${webroot}/${path}`,
       readonly: false,
